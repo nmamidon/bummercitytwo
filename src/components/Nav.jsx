@@ -15,9 +15,6 @@ const Nav = ({ routeChange }) => {
 						<li><a href="#" onClick={()=>{routeChange("civicengagement")}}>Civic Engagement Opportunities</a></li>
 					</ul>
 				</li>
-				{
-					//<li><a href="#" onClick={()=>{routeChange("people")}}>Lifetime Board Members</a></li>
-				}
 				<li><a href="#" onClick={()=>{routeChange("openmic")}}>BCOM - Bummer City Open Mic</a></li>
 				<li><a href="#"onClick={()=>{routeChange("eventslist")}}>Events & Meetings</a></li>
 				<li><a href="#" onClick={()=>{routeChange("houseshow")}}>House Show Theory & Practice</a></li>
