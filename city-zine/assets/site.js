@@ -286,13 +286,17 @@ function dodgeStamp(event) {
 }
 stamp.addEventListener('pointerenter',dodgeStamp);
 let stampPointer;
+let jumpSide=1;
+stamp.addEventListener('touchstart',()=>{stampPointer='touch'}, {passive:true});
+stamp.addEventListener('pointercancel',()=>{stampPointer=null});
 stamp.addEventListener('pointerdown',event=>{
   stampPointer=event.pointerType;
   if (event.pointerType==='mouse' && !reduceMotion.matches) event.preventDefault();
   dodgeStamp(event);
 });
 stamp.addEventListener('click',event=>{
-  const pointer = event.pointerType || stampPointer;
+  // Safari can deliver a mouse-style click after a touch.
+  const pointer = stampPointer || event.pointerType || (touchScreen.matches ? 'touch' : 'mouse');
   stampPointer=null;
   if(!event.detail || reduceMotion.matches || event.metaKey || event.ctrlKey || event.shiftKey) return;
   if(pointer==='mouse') return event.preventDefault();
@@ -301,18 +305,25 @@ stamp.addEventListener('click',event=>{
   if(stamp.classList.contains('catchable')) return;
   const home=stamp.parentElement.getBoundingClientRect();
   const left=home.left-16, right=document.documentElement.clientWidth-home.right-16;
-  const direction=right>left ? 1 : -1;
-  const distance=Math.min(190,Math.max(left,right));
+  const direction=Math.min(left,right)>=home.width+8 ? jumpSide : (right>left ? 1 : -1);
+  const distance=Math.min(155,direction===1 ? right : left);
+  jumpSide=-direction;
   if(distance<home.width+8) return;
   event.preventDefault();
   clearTimeout(returnTimer);
   stamp.classList.add('dodging','catchable');
   stamp.style.transform='translateX('+direction*distance+'px) rotate('+direction*12+'deg)';
-  returnTimer=setTimeout(settleStamp,4500);
+  returnTimer=setTimeout(settleStamp,7000);
 });
-stamp.addEventListener('focus',settleStamp);
-window.addEventListener('resize',settleStamp);
-window.addEventListener('scroll',settleStamp,{passive:true});
+// Keep a touch landing stable through focus, small scrolls and Safari bar changes.
+function settleMouseStamp(){
+  if(!stamp.classList.contains('catchable')) settleStamp();
+}
+stamp.addEventListener('focus',settleMouseStamp);
+window.addEventListener('resize',settleMouseStamp);
+window.addEventListener('scroll',settleMouseStamp,{passive:true});
+window.addEventListener('orientationchange',settleStamp);
+window.addEventListener('pagehide',settleStamp);
 reduceMotion.addEventListener('change',settleStamp);
 
 // The collections remain fully readable without JavaScript.
