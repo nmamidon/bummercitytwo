@@ -1160,7 +1160,7 @@ const cityEvents = [
         when.textContent=format(date,{weekday:'short',month:'short',day:'numeric'})+' · '+(tentative?'Tentative':day<today?'Past':day===today?'Today':'Upcoming');
         const a=document.createElement('a');
         a.href=new URL(url,document.querySelector('.brand').href);
-        a.textContent=title+' ↗';
+        a.textContent=title+' ↗︎';
         item.append(when,a);agenda.append(item);
       });
     }

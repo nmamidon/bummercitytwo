@@ -71,7 +71,7 @@ function display(i) {
   image.alt=link.querySelector('img').alt;
   const original=document.createElement('a');
   original.href=link.href;
-  original.textContent='Open full-size image ↗';
+  original.textContent='Open full-size image ↗︎';
   original.target='_blank';
   original.rel='noopener';
   view.replaceChildren(image, original);
