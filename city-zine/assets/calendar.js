@@ -1,6 +1,116 @@
 // Boston local dates. Add confirmed shows as [YYYY-MM-DD, title with time, site-relative path or URL].
 const cityEvents = [
  [
+  "2013-05-10",
+  "Bane Voice #1",
+  "bane-voice/index.html#bv-1"
+ ],
+ [
+  "2013-06-15",
+  "Bane Voice #2",
+  "bane-voice/index.html#bv-2"
+ ],
+ [
+  "2013-08-31",
+  "Bane Voice #3",
+  "bane-voice/index.html#bv-3"
+ ],
+ [
+  "2013-10-19",
+  "Bane Voice #4",
+  "bane-voice/index.html#bv-4"
+ ],
+ [
+  "2013-11-09",
+  "Bane Voice #5",
+  "bane-voice/index.html#bv-5"
+ ],
+ [
+  "2013-12-14",
+  "Bane Voice #6",
+  "bane-voice/index.html#bv-6"
+ ],
+ [
+  "2014-03-01",
+  "Bane Voice #7",
+  "bane-voice/index.html#bv-7"
+ ],
+ [
+  "2014-03-22",
+  "Bane Voice #8",
+  "bane-voice/index.html#bv-8"
+ ],
+ [
+  "2014-04-12",
+  "Bane Voice #9",
+  "bane-voice/index.html#bv-9"
+ ],
+ [
+  "2014-05-31",
+  "Bane Voice #10",
+  "bane-voice/index.html#bv-10"
+ ],
+ [
+  "2014-06-14",
+  "Bane Voice #11",
+  "bane-voice/index.html#bv-11"
+ ],
+ [
+  "2014-07-12",
+  "Bane Voice #12",
+  "bane-voice/index.html#bv-12"
+ ],
+ [
+  "2014-08-08",
+  "Bane Voice #13",
+  "bane-voice/index.html#bv-13"
+ ],
+ [
+  "2014-09-20",
+  "Bane Voice #14",
+  "bane-voice/index.html#bv-14"
+ ],
+ [
+  "2014-11-15",
+  "Bane Voice #15",
+  "bane-voice/index.html#bv-15"
+ ],
+ [
+  "2014-12-20",
+  "Bane Voice #16",
+  "bane-voice/index.html#bv-16"
+ ],
+ [
+  "2015-01-31",
+  "Bane Voice #17",
+  "bane-voice/index.html#bv-17"
+ ],
+ [
+  "2015-03-07",
+  "Bane Voice #18",
+  "bane-voice/index.html#bv-18"
+ ],
+ [
+  "2015-04-04",
+  "Bane Voice #19",
+  "bane-voice/index.html#bv-19"
+ ],
+ [
+  "2015-05-02",
+  "Bane Voice #20",
+  "bane-voice/index.html#bv-20"
+ ],
+ [
+  "2015-05-30",
+  "Bane Voice #21",
+  "bane-voice/index.html#bv-21"
+ ],
+ [
+  "2015-06-20",
+  "Bane Voice #22",
+  "bane-voice/index.html#bv-22"
+ ],
+ [
   "2015-06-24",
   "Open Mic #1 · Jake McKelvie",
   "mic-archive/index.html#mic-1"
@@ -17,8 +127,8 @@ const cityEvents = [
  ],
  [
   "2015-08-22",
-  "The last Bane Voice",
-  "recordings/index.html#bane"
+  "Bane Voice #23 · Final show",
+  "bane-voice/index.html#bv-23"
  ],
  [
   "2015-09-10",
@@ -51,14 +161,29 @@ const cityEvents = [
   "mic-archive/index.html#mic-9"
  ],
  [
+  "2016-02-14",
+  "Lonely Hearts Club’s Valentine’s Day Special · Bummer City Hall (Quincy)",
+  "baby-gigs/index.html#valentines-2016"
+ ],
+ [
   "2016-03-10",
   "Open Mic #10 · Cheese Boys",
   "mic-archive/index.html#mic-10"
  ],
  [
+  "2016-03-30",
+  "Baby Gig #0 · Bummer City Hall (Quincy)",
+  "baby-gigs/index.html#gig-0"
+ ],
+ [
   "2016-04-14",
   "Open Mic #11 · la llorona",
   "mic-archive/index.html#mic-11"
+ ],
+ [
+  "2016-04-26",
+  "Baby Gig #1 · Bummer City Hall (Quincy)",
+  "baby-gigs/index.html#gig-1"
  ],
  [
   "2016-05-12",
@@ -71,6 +196,16 @@ const cityEvents = [
   "mic-archive/index.html#mic-13"
  ],
  [
+  "2016-06-10",
+  "Baby Gig #2 · Bummer City Hall (Quincy)",
+  "baby-gigs/index.html#gig-2"
+ ],
+ [
+  "2016-06-21",
+  "Baby Gig #3 · Bummer City Hall (Quincy)",
+  "baby-gigs/index.html#gig-3"
+ ],
+ [
   "2016-07-14",
   "Open Mic #14 · Lauren Hurley",
   "mic-archive/index.html#mic-14"
@@ -81,9 +216,24 @@ const cityEvents = [
   "mic-archive/index.html#mic-15"
  ],
  [
+  "2016-09-27",
+  "Baby Gig #4 · Bummer City Hall (Quincy)",
+  "baby-gigs/index.html#gig-4"
+ ],
+ [
   "2016-10-13",
   "Open Mic #16 · Anju",
   "mic-archive/index.html#mic-16"
+ ],
+ [
+  "2016-10-16",
+  "Baby Gig #5 · Blockbuster Video (Allston)",
+  "baby-gigs/index.html#gig-5"
+ ],
+ [
+  "2016-10-28",
+  "Baby Gig #6 · Bummer City Hall (Quincy)",
+  "baby-gigs/index.html#gig-6"
  ],
  [
   "2016-11-10",
@@ -91,9 +241,24 @@ const cityEvents = [
   "mic-archive/index.html#mic-17"
  ],
  [
+  "2016-11-11",
+  "Baby Gig #7 · Bummer City Hall (Quincy)",
+  "baby-gigs/index.html#gig-7"
+ ],
+ [
+  "2016-12-01",
+  "Baby Gig #8 · Bummer City Hall (Quincy)",
+  "baby-gigs/index.html#gig-8"
+ ],
+ [
   "2016-12-08",
   "Open Mic #18 · Sidney Gish",
   "mic-archive/index.html#mic-18"
+ ],
+ [
+  "2016-12-16",
+  "First Winter Gala",
+  "winter-gala/index.html#gala-2016"
  ],
  [
   "2017-01-12",
@@ -101,9 +266,24 @@ const cityEvents = [
   "mic-archive/index.html#mic-19"
  ],
  [
+  "2017-01-31",
+  "Baby Gig #9 · Bummer City Hall (Quincy)",
+  "baby-gigs/index.html#gig-9"
+ ],
+ [
+  "2017-03-03",
+  "Baby Gig #10 · Bummer City Hall (Quincy)",
+  "baby-gigs/index.html#gig-10"
+ ],
+ [
   "2017-03-09",
   "Open Mic #20 · C i d e r d o w n",
   "mic-archive/index.html#mic-20"
+ ],
+ [
+  "2017-03-17",
+  "Baby Gig #11 · Bummer City Hall (Quincy)",
+  "baby-gigs/index.html#gig-11"
  ],
  [
   "2017-04-13",
@@ -111,9 +291,19 @@ const cityEvents = [
   "mic-archive/index.html#mic-21"
  ],
  [
+  "2017-05-01",
+  "Baby Gig #12 · Bummer City Hall (Quincy)",
+  "baby-gigs/index.html#gig-12"
+ ],
+ [
   "2017-05-11",
   "Open Mic #22 · Bedbug",
   "mic-archive/index.html#mic-22"
+ ],
+ [
+  "2017-06-24",
+  "The Last Show · Bummer City Hall (Quincy)",
+  "baby-gigs/index.html#last-show"
  ],
  [
   "2017-09-04",
@@ -124,6 +314,11 @@ const cityEvents = [
   "2017-10-12",
   "Open Mic #24 · Really Great",
   "mic-archive/index.html#mic-24"
+ ],
+ [
+  "2017-10-16",
+  "Baby Gig #13 · Blockbuster Video (Allston)",
+  "baby-gigs/index.html#gig-13"
  ],
  [
   "2017-11-09",
@@ -151,9 +346,24 @@ const cityEvents = [
   "mic-archive/index.html#mic-29"
  ],
  [
+  "2018-03-09",
+  "MCtheProfessor.GOV · Lecture #1 · The Aviary · Jamaica Plain, MA",
+  "mctheprofessor/index.html#show-2018-03-09"
+ ],
+ [
+  "2018-03-18",
+  "Baby Gig #14 · Blockbuster Video (Allston)",
+  "baby-gigs/index.html#gig-14"
+ ],
+ [
   "2018-04-12",
   "Open Mic #30 · Rat Tally",
   "mic-archive/index.html#mic-30"
+ ],
+ [
+  "2018-04-26",
+  "MCtheProfessor.GOV · Lectures #1 & #2 · Pink Noise Studios · Somerville, MA",
+  "mctheprofessor/index.html#show-2018-04-26"
  ],
  [
   "2018-05-10",
@@ -164,6 +374,16 @@ const cityEvents = [
   "2018-06-14",
   "Open Mic #32 · Maggie Rosenberg",
   "mic-archive/index.html#mic-32"
+ ],
+ [
+  "2018-06-23",
+  "MCtheProfessor.GOV · Lecture #3 · The Democracy Center · Cambridge, MA",
+  "mctheprofessor/index.html#show-2018-06-23"
+ ],
+ [
+  "2018-07-25",
+  "MCtheProfessor.GOV · Lecture #4 · Riverwalk Cafe · Nashua, NH",
+  "mctheprofessor/index.html#show-2018-07-25"
  ],
  [
   "2018-09-13",
@@ -179,6 +399,11 @@ const cityEvents = [
   "2018-11-08",
   "Open Mic #35 · McKinley Theobald",
   "mic-archive/index.html#mic-35"
+ ],
+ [
+  "2018-11-16",
+  "MCtheProfessor.GOV · Lecture #5 · Mill no. 5 · Lowell, MA",
+  "mctheprofessor/index.html#show-2018-11-16"
  ],
  [
   "2018-12-13",
@@ -199,6 +424,11 @@ const cityEvents = [
   "2019-02-14",
   "Open Mic #38 · Grace Givertz",
   "mic-archive/index.html#mic-38"
+ ],
+ [
+  "2019-02-19",
+  "MCtheProfessor.GOV · Lecture #4 (reprise) · Pink Noise Studios · Somerville, MA",
+  "mctheprofessor/index.html#show-2019-02-19"
  ],
  [
   "2019-03-14",
@@ -241,6 +471,11 @@ const cityEvents = [
   "mic-archive/index.html#mic-45"
  ],
  [
+  "2019-10-06",
+  "MCtheProfessor.GOV · Lecture #6 · Berklee College of Music",
+  "mctheprofessor/index.html#show-2019-10-06"
+ ],
+ [
   "2019-10-10",
   "Open Mic #46 · Shay Park",
   "mic-archive/index.html#mic-46"
@@ -261,9 +496,19 @@ const cityEvents = [
   "mic-archive/index.html#mic-49"
  ],
  [
+  "2020-01-17",
+  "Baby Gig #15 · Book Club, formerly Spaghetti Nightmare (now Goth House)",
+  "baby-gigs/index.html#gig-15"
+ ],
+ [
   "2020-02-13",
   "Open Mic #50 · The Peppermints",
   "mic-archive/index.html#mic-50"
+ ],
+ [
+  "2020-03-07",
+  "Baby Gig #16 · Book Club, formerly Spaghetti Nightmare (now Goth House)",
+  "baby-gigs/index.html#gig-16"
  ],
  [
   "2020-03-26",
@@ -431,6 +676,11 @@ const cityEvents = [
   "mic-archive/index.html#mic-50.32"
  ],
  [
+  "2021-06-29",
+  "Baby Gig #17 · The Bear Cages (Franklin Park, Jamaica Plain, Boston)",
+  "baby-gigs/index.html#gig-17"
+ ],
+ [
   "2021-07-08",
   "Open Mic #50.33 · Opposable",
   "mic-archive/index.html#mic-50.33"
@@ -581,6 +831,11 @@ const cityEvents = [
   "mic-archive/index.html#mic-50.59"
  ],
  [
+  "2023-03-18",
+  "Baby Gig #18 · Goth House (Allston)",
+  "baby-gigs/index.html#gig-18"
+ ],
+ [
   "2023-04-13",
   "Open Mic #50.60",
   "mic-archive/index.html#mic-50.60"
@@ -641,6 +896,11 @@ const cityEvents = [
   "mic-archive/index.html#mic-50.70"
  ],
  [
+  "2024-03-09",
+  "MCtheProfessor.GOV · Lecture #7 · The Greenroom · Somerville, MA",
+  "mctheprofessor/index.html#show-2024-03-09"
+ ],
+ [
   "2024-03-14",
   "Open Mic #50.71",
   "mic-archive/index.html#mic-50.71"
@@ -649,6 +909,11 @@ const cityEvents = [
   "2024-04-11",
   "Open Mic #50.72",
   "mic-archive/index.html#mic-50.72"
+ ],
+ [
+  "2024-04-19",
+  "MCtheProfessor.GOV · Lecture #7 (reprise) · Boshi’s Place · New York City",
+  "mctheprofessor/index.html#show-2024-04-19"
  ],
  [
   "2024-05-09",
@@ -727,8 +992,8 @@ const cityEvents = [
  ],
  [
   "2025-08-06",
-  "Baby Gigs · First Show #1 with Judy and Souha · 8:30 pm",
-  "baby-gigs/index.html#first-show"
+  "First Show #1 with Judy and Souha · 8:30 pm",
+  "first-shows/index.html#first-show"
  ],
  [
   "2025-08-21",
@@ -819,6 +1084,16 @@ const cityEvents = [
   "2026-12-12",
   "Winter Gala",
   "winter-gala/index.html#gala-2026"
+ ],
+ [
+  "2027-03-07",
+  "Baby Gig #19 · The Green Room (Union Square, Somerville)",
+  "baby-gigs/index.html#gig-19"
+ ],
+ [
+  "2027-04-01",
+  "Baby Gig #20 · Venue TBD",
+  "baby-gigs/index.html#gig-20"
  ]
 ];
 

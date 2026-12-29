@@ -34,12 +34,33 @@ const photos=all('.feature figure');
 function feature(photo) {
   photos.forEach(item=>item.hidden=item!==photo);
 }
+// Leave taps, vertical scrolling and pinch zoom to the browser.
+function swipePhotos(surface, step) {
+  let start;
+  surface.addEventListener('touchstart', e=>{
+    start = e.touches.length===1 && e.target.closest('img') ? e.touches[0] : null;
+  }, {passive:true});
+  surface.addEventListener('touchcancel', ()=>{start=null});
+  surface.addEventListener('touchend', e=>{
+    const from=start;
+    start=null;
+    if(!from || e.touches.length || window.visualViewport?.scale>1) return;
+    const dx=e.changedTouches[0].clientX-from.clientX;
+    const dy=e.changedTouches[0].clientY-from.clientY;
+    if(Math.abs(dx)<48 || Math.abs(dx)<1.6*Math.abs(dy)) return;
+    if(e.cancelable) e.preventDefault();
+    step(dx<0 ? 1 : -1);
+  }, {passive:false});
+}
 if(photos.length) {
   feature(pick(photos));
-  activate('[data-next]',()=>feature(photos[(photos.findIndex(p=>!p.hidden)+1)%photos.length]));
+  const step = delta=>feature(photos[(photos.findIndex(p=>!p.hidden)+delta+photos.length)%photos.length]);
+  activate('[data-next]',()=>step(1));
+  swipePhotos(one('.feature .gallery'),step);
 }
 const dialog=one('dialog');
 const view=one('.view');
+swipePhotos(view,delta=>display(index+delta));
 let images=all('.zoom');
 let index=0;
 function display(i) {
@@ -54,7 +75,8 @@ function display(i) {
   original.target='_blank';
   original.rel='noopener';
   view.replaceChildren(image, original);
-  one('.controls span').textContent=(index+1)+' / '+images.length+' · '+image.alt;
+  const count = (index+1)+' / '+images.length;
+  one('.controls span').textContent = link.closest('.gala-shots, .gala aside') ? count : count+' · '+image.alt;
   if(!dialog.open) dialog.showModal();
 }
 images.forEach(link=>link.addEventListener('click',event=>{
@@ -205,11 +227,33 @@ if(one('.guestbook form')){
 // The footer stamp keeps its space while it dodges the mouse.
 const stamp = one('.wfb');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+// On touch screens the photo in view gets the desktop color reveal.
+const touchScreen = matchMedia('(hover: none), (pointer: coarse)');
+const prints = all('.feature .gallery img, .grid article img');
+let reveal, revealHeight;
+function syncPrints() {
+  revealHeight=innerHeight;
+  reveal?.disconnect();
+  for(const photo of prints) photo.classList.remove('in-color');
+  if(!prints.length || !touchScreen.matches || reduceMotion.matches || !window.IntersectionObserver) return;
+  reveal=new IntersectionObserver(entries=>{
+    for(const entry of entries) entry.target.classList.toggle('in-color',entry.isIntersecting);
+  },{rootMargin:'-'+Math.round(innerHeight*.21)+'px 0px'});
+  prints.forEach(photo=>reveal.observe(photo));
+}
+syncPrints();
+touchScreen.addEventListener('change',syncPrints);
+reduceMotion.addEventListener('change',syncPrints);
+// Mobile browser bars resize the viewport continually while scrolling.
+if(prints.length) window.addEventListener('resize',()=>{
+  if(Math.abs(innerHeight-revealHeight)>120) syncPrints();
+});
+
 let returnTimer;
 function settleStamp() {
   clearTimeout(returnTimer);
   stamp.removeAttribute('style');
-  stamp.classList.remove('dodging');
+  stamp.classList.remove('dodging','catchable');
 }
 function dodgeStamp(event) {
   if (event.pointerType !== 'mouse' || reduceMotion.matches || stamp.matches(':focus-visible')) return;
@@ -241,12 +285,30 @@ function dodgeStamp(event) {
   }, 2600);
 }
 stamp.addEventListener('pointerenter',dodgeStamp);
+let stampPointer;
 stamp.addEventListener('pointerdown',event=>{
+  stampPointer=event.pointerType;
   if (event.pointerType==='mouse' && !reduceMotion.matches) event.preventDefault();
   dodgeStamp(event);
 });
 stamp.addEventListener('click',event=>{
-  if(event.detail && event.pointerType==='mouse' && !reduceMotion.matches) event.preventDefault();
+  const pointer = event.pointerType || stampPointer;
+  stampPointer=null;
+  if(!event.detail || reduceMotion.matches || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  if(pointer==='mouse') return event.preventDefault();
+  if(pointer!=='touch' && pointer!=='pen') return;
+  // One dodge per chase. The next tap follows the original credit link.
+  if(stamp.classList.contains('catchable')) return;
+  const home=stamp.parentElement.getBoundingClientRect();
+  const left=home.left-16, right=document.documentElement.clientWidth-home.right-16;
+  const direction=right>left ? 1 : -1;
+  const distance=Math.min(190,Math.max(left,right));
+  if(distance<home.width+8) return;
+  event.preventDefault();
+  clearTimeout(returnTimer);
+  stamp.classList.add('dodging','catchable');
+  stamp.style.transform='translateX('+direction*distance+'px) rotate('+direction*12+'deg)';
+  returnTimer=setTimeout(settleStamp,4500);
 });
 stamp.addEventListener('focus',settleStamp);
 window.addEventListener('resize',settleStamp);
@@ -291,4 +353,9 @@ for (const controls of all('.browse')) {
   for (const bar of all('.yearbar')) bar.addEventListener('click',resetEntries);
   filterEntries();
   revealEntry();
+}
+
+// Keep bookmarks from before First Shows had its own page.
+if (document.body.classList.contains('baby-gigs') && location.hash === '#first-show') {
+  location.replace('../first-shows/index.html#first-show');
 }
