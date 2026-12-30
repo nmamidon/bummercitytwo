@@ -24,7 +24,7 @@ header a,.grid article>a,.designs a,.event a,.timeline a{text-decoration:none}
 header nav{gap:clamp(14px,2vw,36px)}
 .brand{font:bold clamp(22px,2.35vw,38px)/.95 var(--serif);letter-spacing:-.045em;gap:12px}
 .brand em{display:block;font-size:.76em;letter-spacing:-.03em}
-.cone{display:block;width:clamp(64px,6vw,95px);aspect-ratio:1.29;background:url(pictures/BCHSbanner-480.webp) 2.8% 11% / 449% auto no-repeat;mix-blend-mode:multiply}
+.cone{display:block;width:clamp(64px,6vw,95px);aspect-ratio:1.29;background-color:currentColor;-webkit-mask:url(pictures/cone-mask.png) center/contain no-repeat;mask:url(pictures/cone-mask.png) center/contain no-repeat}
 summary{list-style:none;border:1.5px solid;padding:9px 14px}
 summary::-webkit-details-marker{display:none}
 .directory{position:absolute;right:0;top:100%;width:min(100%,720px);columns:2;max-height:65vh;overflow:auto;background:var(--paper);border:2px solid;padding:18px 24px;box-shadow:5px 5px}
@@ -47,12 +47,7 @@ summary::-webkit-details-marker{display:none}
 .gallery img{aspect-ratio:1.43;object-fit:cover;transition:transform .3s}
 .gallery a:hover img{transform:scale(1.035)}
 figcaption{font:14px/1.35 var(--mono);padding:12px 0}
-.feature figcaption:before{content:"Fig. 01";font-weight:700;white-space:nowrap}
-.feature figure:nth-child(2) figcaption:before{content:"Fig. 02"}
-.feature figure:nth-child(3) figcaption:before{content:"Fig. 03"}
-.feature figure:nth-child(4) figcaption:before{content:"Fig. 04"}
-.feature figure:nth-child(5) figcaption:before{content:"Fig. 05"}
-.feature figure:nth-child(6) figcaption:before{content:"Fig. 06"}
+.feature figcaption:before{content:"Fig. " attr(data-number);font-weight:700;white-space:nowrap}
 .event{justify-content:flex-start;gap:3%;padding:15px 0;border-block:1px solid}
 .event b{color:var(--accent);white-space:nowrap}
 .section{margin:42px 0 25px}
@@ -125,9 +120,9 @@ article>a:hover h3{text-decoration:underline}
 .zine .contact a,.zine .section h2,.zine .notice{background:var(--lime)}
 .zine .feature{transform:rotate(3deg);position:relative}
 .zine .feature figure{background:var(--ink);color:white;border:none;box-shadow:10px 10px var(--lime)}
-.zine .feature:after{content:"DIY!";font:italic 900 clamp(25px,3vw,48px) var(--heavy);position:absolute;right:-3%;top:12%;transform:rotate(12deg);background:#ff78ab;color:black;padding:.75em .56em;clip-path:polygon(50% 0,62% 19%,82% 4%,81% 26%,100% 26%,91% 46%,100% 66%,81% 67%,80% 95%,60% 82%,48% 100%,36% 81%,13% 97%,17% 72%,0 69%,10% 49%,0 28%,23% 29%,18% 3%,38% 19%);pointer-events:none}
 .zine .feature img,.zine article img{filter:grayscale(1) contrast(1.35);clip-path:polygon(0 2%,20% 0,22% 2%,38% 0,55% 2%,71% 0,93% 2%,100% 0,100% 97%,87% 100%,82% 98%,54% 100%,43% 98%,22% 100%,0 97%)}
-@media (hover:hover){.zine article:hover img{filter:none}}
+@media (hover:hover){.zine article:hover img,.zine .feature figure:hover img{filter:none}}
+.zine .feature figure:focus-within img{filter:none}
 @media (hover:none),(pointer:coarse){
  .zine :is(.feature,.grid article) img{transition:filter .38s ease}
  .zine :is(.feature,.grid article) img.in-color{filter:none}
@@ -135,7 +130,6 @@ article>a:hover h3{text-decoration:underline}
  .feature .gallery img,.view img{touch-action:pan-y pinch-zoom}
  .stamp-slot{margin-inline:calc(50% - 35px);position:relative;touch-action:manipulation}
  @media(max-width:760px){footer{grid-template-columns:minmax(0,1fr)}}
- .stamp-slot:has(.catchable)::before{content:"Catch me!";position:absolute;inset:0;display:grid;place-items:center;text-align:center;transform:rotate(-8deg);background:#ff8fbd;clip-path:polygon(0 10%,100% 5%,96% 90%,4% 95%);pointer-events:none}
  .wfb.catchable{transition:transform .28s ease-out;background:var(--lime)}
  .wfb.catchable span{pointer-events:none}
  .wfb:hover:not(.dodging,:focus-visible){background:var(--paper)}
@@ -196,9 +190,6 @@ form button,blockquote button{background:var(--ink);color:var(--paper);padding:1
 blockquote p{white-space:pre-wrap;margin:15px 0}
 footer{padding:28px 0;border-top:3px double;flex-wrap:wrap;gap:24px}
 footer>div{flex-wrap:wrap;justify-content:start}
-/* Blend the entire button with the paper, even when the cone rotates. */
-.egg{mix-blend-mode:multiply}
-.egg .cone{mix-blend-mode:normal}
 .egg:hover .cone{transform:rotate(15deg)}
 .designs{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#191919;color:white;box-shadow:0 4px 24px #0004;border:1px solid #fff6;z-index:10;gap:0;border-radius:42px;padding:5px;white-space:nowrap;font-size:13px}
 .designs a,.designs button{padding:10px 15px;border-radius:30px}
@@ -250,7 +241,6 @@ dialog::backdrop{background:#000c}
  .board .feature{padding:12px}
  .zine .welcome h1{font-size:20vw}
  .zine .feature{transform:rotate(1.5deg);margin-right:8px}
- .zine .feature:after{top:15%;right:-5%;font-size:20px}
  .rail{border:0;border-top:2px solid;padding:32px 0 0}
  .tools{font-size:12px}
  .designs{font-size:clamp(10px,2.65vw,14px);bottom:10px}
@@ -304,6 +294,7 @@ dialog::backdrop{background:#000c}
 .frontline i{font-family:Georgia,serif;font-style:normal}
 .frontline i:nth-of-type(2){color:#ff85b8}
 .stamp-slot{display:inline-block;flex:none;width:70px;height:82px}
+.wfb,.wfb *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .wfb{
   display:grid;grid-template-rows:repeat(3,1fr);width:100%;height:100%;
   position:relative;border:5px double;padding:6px;background:var(--paper);
